@@ -1,6 +1,6 @@
 // ---- Configuration ----
 // Replace with your deployed Google Apps Script Web App URL (see README.md).
-const APPS_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHPWC37-Ln7OCxf5OpQT9P_DjS2VE-vuENRJZZAidfLk-GvtpudF8c0ZbaDXSphhHbxA/exec';
 
 const EVENT = {
   title: 'Βάπτιση Αλέξανδρου',
@@ -44,6 +44,49 @@ function buildICS() {
   return lines.join('\r\n');
 }
 
+function getDevice() {
+  const ua = navigator.userAgent || navigator.vendor || '';
+  if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'ios';
+  // iPadOS 13+ identifies as "Macintosh" but is touch-capable, unlike a real Mac.
+  if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  return 'desktop';
+}
+
+function buildGoogleCalendarUrl() {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: EVENT.title,
+    dates: `${EVENT.startUTC}/${EVENT.endUTC}`,
+    details: `${EVENT.description} ${EVENT.mapsUrl}`,
+    location: EVENT.location,
+    ctz: 'Europe/Athens'
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function openIOSCalendar() {
+  // Navigating to a data: URI (as opposed to a Blob URL with `download` set)
+  // makes Safari present its native "Add to Calendar" sheet instead of
+  // just downloading the file.
+  const icsContent = buildICS();
+  const link = document.createElement('a');
+  link.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function openAndroidCalendar() {
+  // Deep-links into the Google Calendar app (the default calendar app on
+  // most Android devices) with the event pre-filled; falls back to the
+  // web version in-browser if the app isn't installed.
+  const opened = window.open(buildGoogleCalendarUrl(), '_blank');
+  if (!opened) {
+    window.location.href = buildGoogleCalendarUrl();
+  }
+}
+
 function downloadICS() {
   const icsContent = buildICS();
   const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
@@ -59,7 +102,18 @@ function downloadICS() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-document.getElementById('calendarBtn').addEventListener('click', downloadICS);
+function handleAddToCalendar() {
+  const device = getDevice();
+  if (device === 'ios') {
+    openIOSCalendar();
+  } else if (device === 'android') {
+    openAndroidCalendar();
+  } else {
+    downloadICS();
+  }
+}
+
+document.getElementById('calendarBtn').addEventListener('click', handleAddToCalendar);
 
 // ---- RSVP toggle ----
 const rsvpToggleBtn = document.getElementById('rsvpToggleBtn');
