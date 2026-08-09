@@ -1,0 +1,267 @@
+:root {
+  --teal: #1a8a8a;
+  --coral: #e8623d;
+  --mustard: #f2a93b;
+  --black: #1c1c1c;
+  --white: #ffffff;
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --shadow-soft: 0 12px 30px rgba(20, 60, 60, 0.18);
+  --shadow-btn: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--black);
+  background-image: url('assets/bg.png');
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+.page {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* Invitation card — scales fluidly with viewport width, independent of
+   the narrower button/form column, so it stays legible on wide screens. */
+.invitation-wrap {
+  width: min(88vw, 960px);
+  margin-left: 50%;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-50%) translateY(14px);
+  animation: fadeIn 1s ease-out 0.15s forwards;
+}
+
+.invitation-img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--shadow-soft));
+  border-radius: var(--radius-card);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Buttons */
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--white);
+  background-color: var(--black);
+  border: none;
+  border-radius: var(--radius-pill);
+  min-height: 48px;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.btn-secondary {
+  font-size: 15px;
+  min-height: 44px;
+  padding: 10px 24px;
+  opacity: 0.92;
+}
+
+.btn-primary {
+  font-size: 17px;
+  font-weight: 600;
+  min-height: 52px;
+  padding: 14px 40px;
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RSVP section */
+.rsvp-section {
+  width: 100%;
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.rsvp-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: expandIn 0.4s ease-out;
+}
+
+.rsvp-form[hidden] {
+  display: none;
+}
+
+@keyframes expandIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field {
+  width: 100%;
+}
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(26, 138, 138, 0.35);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 12px 22px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: var(--black);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: #7a8a8a;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(26, 138, 138, 0.15);
+}
+
+.field input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: var(--coral);
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.form-error {
+  color: var(--coral);
+  background-color: rgba(232, 98, 61, 0.1);
+  border-radius: var(--radius-card);
+  padding: 10px 18px;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Thank you */
+.thank-you {
+  width: 100%;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-card);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-soft);
+  animation: expandIn 0.4s ease-out;
+}
+
+.thank-you p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+/* Spinner for loading state */
+.btn-submit.loading .btn-label {
+  visibility: hidden;
+  position: relative;
+}
+
+.btn-submit.loading {
+  position: relative;
+}
+
+.btn-submit.loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  margin: -9px 0 0 -9px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 480px) {
+  .page {
+    padding-top: 48px;
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Βάπτιση Αλέξανδρου</title>
+<meta name="description" content="Πρόσκληση στη βάπτιση του Αλέξανδρου — Σάββατο 12 Σεπτεμβρίου 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page">
+
+  <section class="invitation-wrap">
+    <img
+      src="assets/invitation.png"
+      alt="Ο Αλέξανδρος σας προσκαλεί στη βάπτισή του — Σάββατο 12 Σεπτεμβρίου, ώρα 5:00μμ, Ι.Μ. Αγίας Αναστασίας της Φαρμακολύτριας, Βασιλικά"
+      class="invitation-img"
+      id="invitationImg"
+    >
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn btn-secondary" id="calendarBtn">
+      <span class="btn-icon" aria-hidden="true">📅</span> Προσθήκη στο ημερολόγιο
+    </button>
+
+    <button type="button" class="btn btn-primary" id="rsvpToggleBtn">
+      RSVP
+    </button>
+  </div>
+
+  <section class="rsvp-section" id="rsvpSection" hidden>
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <div class="field">
+        <input type="text" id="firstName" name="firstName" placeholder="Όνομα" required autocomplete="given-name">
+      </div>
+      <div class="field">
+        <input type="text" id="lastName" name="lastName" placeholder="Επώνυμο" required autocomplete="family-name">
+      </div>
+      <div class="field">
+        <input type="number" id="guests" name="guests" placeholder="Αριθμός ατόμων" min="1" required inputmode="numeric">
+      </div>
+
+      <p class="form-error" id="formError" hidden>Κάτι πήγε στραβά. Παρακαλούμε δοκιμάστε ξανά.</p>
+
+      <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+        <span class="btn-label">Αποστολή</span>
+      </button>
+    </form>
+
+    <div class="thank-you" id="thankYou" hidden>
+      <p>Ευχαριστούμε! Η παρουσία σας καταχωρήθηκε. 💛</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
